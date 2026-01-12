@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/editOverlayRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="0dp">
+
+    <!-- Card dialog -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_soft"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Header: Title + Close -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:id="@+id/tvDialogTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edit Barang"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="#111827" />
+
+            <ImageButton
+                android:id="@+id/btnCloseEdit"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_alignParentEnd="true"
+                android:background="@android:color/transparent"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:contentDescription="Tutup"
+                android:tint="#6B7280" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/tvDialogSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Perbarui data barang di bawah ini"
+            android:textSize="13sp"
+            android:textColor="#6B7280"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Kode -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kode Barang"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:textColor="#374151"
+            android:layout_marginBottom="6dp" />
+
+        <EditText
+            android:id="@+id/etKodeEdit"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:hint="Contoh: AR0001"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:background="@drawable/bg_input_white"
+            android:inputType="textCapCharacters"
+            android:textColor="#111827"
+            android:textColorHint="#9CA3AF" />
+
+        <!-- Nama -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nama Barang"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:textColor="#374151"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp" />
+
+        <EditText
+            android:id="@+id/etNamaEdit"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:hint="Contoh: Semangka"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:background="@drawable/bg_input_white"
+            android:inputType="textCapWords"
+            android:textColor="#111827"
+            android:textColorHint="#9CA3AF" />
+
+        <!-- Stok + Harga (2 kolom) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp">
+
+            <!-- Stok -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Stok"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:textColor="#374151"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etStokEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:hint="0"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:background="@drawable/bg_input_white"
+                    android:inputType="number"
+                    android:textColor="#111827"
+                    android:textColorHint="#9CA3AF" />
+            </LinearLayout>
+
+            <!-- Spacer -->
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <!-- Harga -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Harga"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:textColor="#374151"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etHargaEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:hint="0"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:background="@drawable/bg_input_white"
+                    android:inputType="number"
+                    android:textColor="#111827"
+                    android:textColorHint="#9CA3AF" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tip: pastikan kode tidak duplikat dan stok tidak minus."
+            android:textSize="12sp"
+            android:textColor="#9CA3AF"
+            android:layout_marginTop="10dp" />
+
+        <!-- Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="14dp">
+
+            <Button
+                android:id="@+id/btnBatalEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="Batal"
+                android:textAllCaps="false"
+                android:backgroundTint="#E5E7EB"
+                android:textColor="#111827" />
+
+            <Button
+                android:id="@+id/btnSimpanEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="Simpan"
+                android:textAllCaps="false"
+                android:layout_marginStart="10dp"
+                android:backgroundTint="#5B4DAA"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>
